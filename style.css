@@ -1,0 +1,72 @@
+/* Page Background */
+body {
+    background-color: #81d4fa; /* The light blue in your screenshot */
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+/* The White Card */
+.main-card {
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    width: 280px; /* Small width for Layout A */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Box Colors */
+.top-box {
+    background-color: #aed581; /* Green */
+    height: 100px;
+    border-radius: 5px;
+}
+
+.teal-box {
+    background-color: #00bcd4; /* Teal */
+    height: 60px;
+    border-radius: 5px;
+}
+
+.grey-box {
+    background-color: #f1f1f1; /* Light Grey */
+    height: 40px;
+    border-radius: 5px;
+}
+
+/* --- Layout (a): Default (Width < 480px) --- */
+.middle-group {
+    display: flex;
+    flex-direction: column; /* Stacked vertically */
+    gap: 10px;
+}
+
+.bottom-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2x2 Grid */
+    gap: 10px;
+}
+
+/* --- Layout (b): When width is 480px or more --- */
+@media (min-width: 480px) {
+    .main-card {
+        width: 500px; /* Card gets wider */
+    }
+
+    .middle-group {
+        flex-direction: row; /* Stacked horizontally */
+    }
+
+    .middle-group .teal-box {
+        flex: 1; /* Equal width */
+        height: 120px; /* Taller boxes */
+    }
+
+    .bottom-group {
+        grid-template-columns: repeat(4, 1fr); /* 1x4 Grid */
+    }
+}
